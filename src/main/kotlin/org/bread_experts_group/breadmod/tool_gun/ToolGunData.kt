@@ -1,4 +1,4 @@
-package org.bread_experts_group.breadmod.data_holders.common
+package org.bread_experts_group.breadmod.tool_gun
 
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
@@ -7,14 +7,14 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
 import net.neoforged.fml.ModList
-import net.neoforged.neoforge.client.event.InputEvent
+import net.neoforged.neoforge.client.event.InputEvent.Key
 import net.neoforged.neoforge.network.PacketDistributor
 import org.apache.logging.log4j.LogManager
 import org.apache.logging.log4j.Logger
 import org.bread_experts_group.breadmod.BreadMod.Companion.modLocation
 import org.bread_experts_group.breadmod.ModDataComponents
-import org.bread_experts_group.breadmod.api.IToolGunMode
-import org.bread_experts_group.breadmod.api.ToolGunMode
+import org.bread_experts_group.breadmod.tool_gun.api.IToolGunMode
+import org.bread_experts_group.breadmod.tool_gun.api.ToolGunMode
 import org.bread_experts_group.breadmod.network.serverbound.ToolGunDataSyncPacket
 import org.bread_experts_group.breadmod.registry.Registry
 import org.bread_experts_group.breadmod.registry.item.ModItems
@@ -23,7 +23,7 @@ import org.bread_experts_group.breadmod.util.putValue
 import org.bread_experts_group.breadmod.util.reflect.LibraryScanner
 import kotlin.reflect.full.createInstance
 
-typealias KeyData = Pair<Component, (event: InputEvent.Key, stack: ItemStack, player: Player, data: ToolGunData) -> Unit>
+typealias KeyData = Pair<Component, (event: Key, stack: ItemStack, player: Player, data: ToolGunData) -> Unit>
 
 data class ToolGunData(
 	val id: ResourceLocation,
@@ -109,8 +109,8 @@ data class ToolGunData(
 	}
 
 	override fun equals(other: Any?): Boolean =
-		if (other is ToolGunData) other.getMode().getUid() == this.getMode()
-			.getUid() && this.extraData == other else false
+		other is ToolGunData && other.getMode().getUid() == this.getMode()
+			.getUid() && this.extraData == other
 
 	override fun hashCode(): Int = this.getMode().getUid().hashCode()
 }

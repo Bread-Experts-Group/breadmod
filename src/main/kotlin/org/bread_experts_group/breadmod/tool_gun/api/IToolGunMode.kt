@@ -1,4 +1,4 @@
-package org.bread_experts_group.breadmod.api
+package org.bread_experts_group.breadmod.tool_gun.api
 
 import com.mojang.serialization.Codec
 import net.minecraft.nbt.CompoundTag
@@ -12,15 +12,18 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
 import net.neoforged.neoforge.client.event.InputEvent
 import net.neoforged.neoforge.client.event.InputEvent.MouseButton
+import net.neoforged.neoforge.client.event.InputEvent.MouseButton.Post
+import net.neoforged.neoforge.client.event.InputEvent.MouseButton.Pre
 import net.neoforged.neoforge.client.event.InputEvent.MouseScrollingEvent
 import org.bread_experts_group.breadmod.BreadMod.Companion.modLocation
 import org.bread_experts_group.breadmod.client.render.item.ToolGunItemRenderer
-import org.bread_experts_group.breadmod.data_holders.common.KeyData
-import org.bread_experts_group.breadmod.data_holders.common.ToolGunData
 import org.bread_experts_group.breadmod.registry.Registry
 import org.bread_experts_group.breadmod.registry.sound.ModSounds
+import org.bread_experts_group.breadmod.tool_gun.KeyData
+import org.bread_experts_group.breadmod.tool_gun.ToolGunData
 import org.bread_experts_group.breadmod.tool_gun.gui.ToolGunOverlay
 import org.bread_experts_group.breadmod.tool_gun.mode.EmptyMode
+import org.bread_experts_group.breadmod.tool_gun.mode.EmptyMode.EmptyModeRenderer
 import org.bread_experts_group.breadmod.util.fromClass
 import org.bread_experts_group.breadmod.util.toClass
 
@@ -82,14 +85,14 @@ interface IToolGunMode {
 	 * Fired after vanilla mouse button processing.
 	 * @see mouseButtonPreAction
 	 */
-	fun mouseButtonPostAction(event: MouseButton.Post, stack: ItemStack, player: Player) {}
+	fun mouseButtonPostAction(event: Post, stack: ItemStack, player: Player) {}
 
 	/**
 	 * Event bridge for [MouseButton.Pre], used for handling mouse button presses.
 	 * Fired before vanilla mouse button processing.
 	 * @see mouseButtonPostAction
 	 */
-	fun mouseButtonPreAction(event: MouseButton.Pre, stack: ItemStack, player: Player) {}
+	fun mouseButtonPreAction(event: Pre, stack: ItemStack, player: Player) {}
 
 	/**
 	 * Used for registering custom key inputs to this [IToolGunMode].
@@ -155,7 +158,7 @@ interface IToolGunMode {
 	/**
 	 * Defines the custom renderer for this [IToolGunMode].
 	 */
-	fun defineCustomRenderer(): IToolGunModeRenderer = EmptyMode.EmptyModeRenderer(this)
+	fun defineCustomRenderer(): IToolGunModeRenderer = EmptyModeRenderer(this)
 
 	/**
 	 * Convenience function for setting up tool gun ids.

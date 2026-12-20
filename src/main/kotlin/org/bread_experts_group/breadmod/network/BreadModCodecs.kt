@@ -37,7 +37,7 @@ import net.minecraft.world.level.material.FluidState
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.network.connection.ConnectionType
 import org.apache.logging.log4j.LogManager
-import org.bread_experts_group.breadmod.data_holders.common.ToolGunData
+import org.bread_experts_group.breadmod.tool_gun.ToolGunData
 import org.bread_experts_group.breadmod.registry.recipe.actual.fluid_energy.BigDescriptor
 import org.bread_experts_group.breadmod.util.ofOptional
 import org.joml.Quaternionf

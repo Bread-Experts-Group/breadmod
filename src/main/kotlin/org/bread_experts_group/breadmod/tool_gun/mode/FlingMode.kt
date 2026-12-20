@@ -7,9 +7,9 @@ import net.minecraft.world.InteractionHand
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
-import org.bread_experts_group.breadmod.api.IToolGunMode
-import org.bread_experts_group.breadmod.api.ToolGunMode
-import org.bread_experts_group.breadmod.data_holders.common.ToolGunData
+import org.bread_experts_group.breadmod.tool_gun.api.IToolGunMode
+import org.bread_experts_group.breadmod.tool_gun.api.ToolGunMode
+import org.bread_experts_group.breadmod.tool_gun.ToolGunData
 import org.bread_experts_group.breadmod.registry.sound.ModSounds
 import org.bread_experts_group.breadmod.util.entities
 import org.bread_experts_group.breadmod.util.rayCast

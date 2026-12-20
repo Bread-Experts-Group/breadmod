@@ -21,12 +21,12 @@ import net.minecraft.world.level.block.state.BlockState
 import org.apache.logging.log4j.LogManager
 import org.apache.logging.log4j.Logger
 import org.bread_experts_group.breadmod.BreadMod.Companion.modTranslatable
-import org.bread_experts_group.breadmod.api.IToolGunMode
-import org.bread_experts_group.breadmod.api.IToolGunModeRenderer
-import org.bread_experts_group.breadmod.api.ToolGunMode
+import org.bread_experts_group.breadmod.tool_gun.api.IToolGunMode
+import org.bread_experts_group.breadmod.tool_gun.api.IToolGunModeRenderer
+import org.bread_experts_group.breadmod.tool_gun.api.ToolGunMode
 import org.bread_experts_group.breadmod.client.render.localClient
-import org.bread_experts_group.breadmod.data_holders.common.KeyData
-import org.bread_experts_group.breadmod.data_holders.common.ToolGunData
+import org.bread_experts_group.breadmod.tool_gun.KeyData
+import org.bread_experts_group.breadmod.tool_gun.ToolGunData
 import org.bread_experts_group.breadmod.datagen.lang.DataGenerateLanguage
 import org.bread_experts_group.breadmod.registry.KeyMappings
 import org.bread_experts_group.breadmod.tool_gun.gui.components.ModeWidget.Builder

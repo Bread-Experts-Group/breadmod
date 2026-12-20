@@ -1,4 +1,4 @@
-package org.bread_experts_group.breadmod.api
+package org.bread_experts_group.breadmod.tool_gun.api
 
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.math.Axis
@@ -19,9 +19,10 @@ import org.bread_experts_group.breadmod.client.render.localClient
 import org.bread_experts_group.breadmod.client.render.renderText
 import org.bread_experts_group.breadmod.client.render.scaleFlat
 import org.bread_experts_group.breadmod.client.render.texture.ModGuiElements
-import org.bread_experts_group.breadmod.data_holders.common.ToolGunData
+import org.bread_experts_group.breadmod.tool_gun.ToolGunData
 import org.bread_experts_group.breadmod.tool_gun.gui.ToolGunOverlay
 import org.bread_experts_group.breadmod.tool_gun.gui.components.ModeWidget
+import org.bread_experts_group.breadmod.tool_gun.gui.components.ModeWidget.Builder
 import org.bread_experts_group.breadmod.util.Color
 import org.bread_experts_group.breadmod.util.Vector3fAxisX
 import org.bread_experts_group.breadmod.util.Vector3fZero
@@ -131,7 +132,7 @@ interface IToolGunModeRenderer {
 		localClient.font.renderText(
 			component.visualOrderText, color, backgroundColor, poseStack,
 			buffer, dropShadow,
-			Companion.SCREEN_TINT
+			SCREEN_TINT
 		)
 		poseStack.popPose()
 	}
@@ -227,7 +228,7 @@ interface IToolGunModeRenderer {
 	/**
 	 * Override this to build a mode widget with its id already prefixed.
 	 */
-	fun buildModeWidget(): ModeWidget.Builder = ModeWidget.builder()
+	fun buildModeWidget(): Builder = ModeWidget.builder()
 		.name(this.getMode().getDisplayName())
 		.description("[Description here]")
 

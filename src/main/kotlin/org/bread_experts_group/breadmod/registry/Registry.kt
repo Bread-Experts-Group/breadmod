@@ -18,11 +18,9 @@ import net.minecraft.core.RegistrySetBuilder
 import net.minecraft.core.registries.Registries
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.ResourceLocation
-import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Inventory
-import net.minecraft.world.entity.player.Player
 import net.minecraft.world.inventory.AbstractContainerMenu
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.phys.BlockHitResult
@@ -59,7 +57,6 @@ import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent
 import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract
 import net.neoforged.neoforge.event.server.ServerStoppingEvent
-import net.neoforged.neoforge.event.tick.PlayerTickEvent
 import net.neoforged.neoforge.event.tick.ServerTickEvent
 import net.neoforged.neoforge.network.PacketDistributor
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
@@ -70,8 +67,8 @@ import org.bread_experts_group.breadmod.BreadMod
 import org.bread_experts_group.breadmod.BreadMod.Companion.modLocation
 import org.bread_experts_group.breadmod.BreadMod.Companion.modModelLoc
 import org.bread_experts_group.breadmod.ModDataComponents
-import org.bread_experts_group.breadmod.api.IToolGunMode
-import org.bread_experts_group.breadmod.api.IToolGunModeRenderer
+import org.bread_experts_group.breadmod.tool_gun.api.IToolGunMode
+import org.bread_experts_group.breadmod.tool_gun.api.IToolGunModeRenderer
 import org.bread_experts_group.breadmod.client.gui.overlays.InternetChatRelayOverlay
 import org.bread_experts_group.breadmod.client.gui.overlays.LidarOverlay
 import org.bread_experts_group.breadmod.client.gui.overlays.ScreenBleedOverlay
@@ -105,7 +102,7 @@ import org.bread_experts_group.breadmod.command.client.InternetRelayChatCommand
 import org.bread_experts_group.breadmod.command.client.PingCommand
 import org.bread_experts_group.breadmod.command.server.ScreenBleedCommand
 import org.bread_experts_group.breadmod.command.server.WarTimerCommand
-import org.bread_experts_group.breadmod.data_holders.common.ToolGunData
+import org.bread_experts_group.breadmod.tool_gun.ToolGunData
 import org.bread_experts_group.breadmod.data_holders.server.ScreenBleedData.Companion.screenBleedMap
 import org.bread_experts_group.breadmod.data_holders.server.WarTimerData.Companion.warTimerMap
 import org.bread_experts_group.breadmod.datagen.ModRecipeProvider
@@ -137,7 +134,6 @@ import org.bread_experts_group.breadmod.network.serverbound.PlaceItemInWorldPack
 import org.bread_experts_group.breadmod.network.serverbound.ToolGunDataSyncPacket
 import org.bread_experts_group.breadmod.network.serverbound.ToolGunModeChangePacket
 import org.bread_experts_group.breadmod.physgrid_iv.PhysGridManager
-import org.bread_experts_group.breadmod.physgrid_iv.PhysicsGrid
 import org.bread_experts_group.breadmod.registry.KeyMappings.lidarBurstScan
 import org.bread_experts_group.breadmod.registry.KeyMappings.lidarMap
 import org.bread_experts_group.breadmod.registry.KeyMappings.openModeGui
@@ -190,9 +186,6 @@ import org.bread_experts_group.breadmod.util.getStackInPlayerHand
 import org.bread_experts_group.breadmod.util.hitbox
 import org.bread_experts_group.breadmod.util.rayCast
 import org.bread_experts_group.breadmod.util.reflect.LibraryScanner.Companion.getScanner
-import org.bread_experts_group.breadmod.util.toVec3
-import org.joml.Quaternionf
-import org.joml.Vector3f
 import kotlin.reflect.full.primaryConstructor
 
 @Suppress("KDocMissingDocumentation")

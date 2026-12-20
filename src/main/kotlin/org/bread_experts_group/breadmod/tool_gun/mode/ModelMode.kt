@@ -10,12 +10,12 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemDisplayContext
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
-import org.bread_experts_group.breadmod.api.IToolGunMode
-import org.bread_experts_group.breadmod.api.IToolGunModeRenderer
-import org.bread_experts_group.breadmod.api.ToolGunMode
+import org.bread_experts_group.breadmod.tool_gun.api.IToolGunMode
+import org.bread_experts_group.breadmod.tool_gun.api.IToolGunModeRenderer
+import org.bread_experts_group.breadmod.tool_gun.api.ToolGunMode
 import org.bread_experts_group.breadmod.client.render.localClient
-import org.bread_experts_group.breadmod.data_holders.common.KeyData
-import org.bread_experts_group.breadmod.data_holders.common.ToolGunData
+import org.bread_experts_group.breadmod.tool_gun.KeyData
+import org.bread_experts_group.breadmod.tool_gun.ToolGunData
 import org.bread_experts_group.breadmod.tool_gun.gui.screen.ModelScreen
 
 @ToolGunMode

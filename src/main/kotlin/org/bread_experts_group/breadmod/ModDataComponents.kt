@@ -11,12 +11,12 @@ import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.world.item.crafting.RecipeHolder
 import net.neoforged.neoforge.registries.DeferredRegister
 import org.bread_experts_group.breadmod.data_holders.common.MachSpeedData
-import org.bread_experts_group.breadmod.data_holders.common.ToolGunData
 import org.bread_experts_group.breadmod.network.BreadModCodecs
 import org.bread_experts_group.breadmod.registry.RegistryProvider
 import org.bread_experts_group.breadmod.registry.block.handler.ExtendedFluidHandler
 import org.bread_experts_group.breadmod.registry.block.handler.ExtendedItemHandler
 import org.bread_experts_group.breadmod.tool_gun.Model
+import org.bread_experts_group.breadmod.tool_gun.ToolGunData
 import org.bread_experts_group.breadmod.util.listOf
 import java.math.BigDecimal
 import java.util.UUID

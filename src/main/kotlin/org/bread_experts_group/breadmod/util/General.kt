@@ -570,6 +570,7 @@ inline fun <reified T> CompoundTag.getValue(value: String): T = when (T::class) 
 	UUID::class -> this.getUUID(value) as T
 	BlockPos::class -> this.getBlockPos(value) as T
 	BlockPos.MutableBlockPos::class -> this.getBlockPos(value).mutable() as T
+	Vec3::class -> this.getVec3(value) as T
 	else -> throw IllegalArgumentException("${T::class.simpleName} is not supported, sorry!")
 }
 
@@ -591,6 +592,7 @@ inline fun <reified T> CompoundTag.putValue(key: String, value: T) {
 		UUID::class -> this.putUUID(key, value as UUID)
 		BlockPos::class -> this.putBlockPos(key, value as BlockPos)
 		BlockPos.MutableBlockPos::class -> this.putBlockPos(key, (value as BlockPos.MutableBlockPos).immutable())
+		Vec3::class -> this.putVec3(key, value as Vec3)
 		else -> throw IllegalArgumentException("${T::class.simpleName} is not supported, sorry!")
 	}
 }

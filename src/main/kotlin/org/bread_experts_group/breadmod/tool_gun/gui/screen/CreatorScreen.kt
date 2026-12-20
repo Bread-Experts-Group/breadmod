@@ -28,7 +28,7 @@ import org.bread_experts_group.breadmod.client.render.localClient
 import org.bread_experts_group.breadmod.client.render.redirectFocusFromContainerWidgets
 import org.bread_experts_group.breadmod.client.render.scaleFlat
 import org.bread_experts_group.breadmod.client.render.translate
-import org.bread_experts_group.breadmod.data_holders.common.ToolGunData
+import org.bread_experts_group.breadmod.tool_gun.ToolGunData
 import org.bread_experts_group.breadmod.tool_gun.gui.components.creator_widgets.BlockTab
 import org.bread_experts_group.breadmod.tool_gun.gui.components.creator_widgets.EntityTab
 import org.bread_experts_group.breadmod.tool_gun.sound.KSPSoundInstance
