@@ -122,6 +122,18 @@ neoForge {
 			// "REGISTRYDUMP": For getting the contents of all registries.
 			// systemProperty 'forge.logging.markers', 'REGISTRIES'
 			logLevel = Level.INFO
+			additionalRuntimeClasspathConfiguration.dependencies.add(
+				dependencies.create("org.jetbrains.kotlin:kotlin-stdlib:$kotlinVersion") { isTransitive = false }
+			)
+			additionalRuntimeClasspathConfiguration.dependencies.add(
+				dependencies.create("org.jetbrains.kotlin:kotlin-reflect:$kotlinVersion") { isTransitive = false }
+			)
+			additionalRuntimeClasspathConfiguration.dependencies.add(
+				dependencies.create("org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlinVersion") { isTransitive = false }
+			)
+			additionalRuntimeClasspathConfiguration.dependencies.add(
+				dependencies.create("org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlinVersion") { isTransitive = false }
+			)
 		}
 	}
 
@@ -131,19 +143,12 @@ neoForge {
 		}
 	}
 }
-private val upwardsLibraries: Configuration by configurations.creating
-
-configurations {
-	implementation.get().extendsFrom(upwardsLibraries)
-}
 
 dependencies {
-	upwardsLibraries("org.jetbrains.kotlin:kotlin-stdlib:$kotlinVersion")
-	upwardsLibraries("org.jetbrains.kotlin:kotlin-reflect:$kotlinVersion")
-	upwardsLibraries("org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlinVersion")
-	upwardsLibraries("org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlinVersion")
-
-	implementation(project(":upwards"))
+	jarJar(implementation("org.jetbrains.kotlin:kotlin-stdlib:$kotlinVersion") {})
+	jarJar(implementation("org.jetbrains.kotlin:kotlin-reflect:$kotlinVersion") {})
+	jarJar(implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlinVersion") {})
+	jarJar(implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlinVersion") {})
 	// Mod Compatibility //
 	implementation("curse.maven:jade-324717:5976517")
 	implementation("curse.maven:projecte-226410:6611984")
@@ -254,11 +259,3 @@ tasks.register<ProcessResources>("generateModMetadata") {
 sourceSets.main.get().resources {
 	srcDirs("src/generated/resources", tasks["generateModMetadata"])
 }
-
-neoForge.ideSyncTask(
-	tasks.register<Copy>("pullUpwardsLibraries") {
-		dependsOn(tasks["generateModMetadata"])
-		delete("./src/main/resources/libs")
-		from(upwardsLibraries).into("./src/main/resources/libs")
-	}
-)

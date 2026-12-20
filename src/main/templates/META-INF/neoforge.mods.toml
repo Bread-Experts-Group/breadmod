@@ -1,4 +1,4 @@
-modLoader = "bm_upwards"
+modLoader = "javafml"
 loaderVersion = "a"
 license = "${mod_license}"
 

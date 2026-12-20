@@ -243,11 +243,9 @@ class GuiElement(
 	)
 
 	override fun equals(other: Any?): Boolean =
-		if (other is GuiElement)
-			this.location == other.location &&
-					this.textureWidth == other.textureWidth &&
-					this.textureHeight == other.textureHeight
-		else false
+		other is GuiElement && this.location == other.location &&
+				this.textureWidth == other.textureWidth &&
+				this.textureHeight == other.textureHeight
 
 	override fun hashCode(): Int = Objects.hash(this.location, this.textureWidth, this.textureHeight)
 }
