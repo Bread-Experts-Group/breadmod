@@ -1,6 +1,7 @@
 package org.bread_experts_group.breadmod.registry.item
 
 import net.minecraft.world.item.CreativeModeTab
+import net.neoforged.neoforge.registries.DeferredHolder
 import java.util.function.Supplier
 
 /**
@@ -24,6 +25,7 @@ interface IRegisterSpecialCreativeTab {
 	 */
 	@Suppress("SameReturnValue")
 	fun displayInCreativeTab(
+		supplier: DeferredHolder<CreativeModeTab, CreativeModeTab>,
 		parameters: CreativeModeTab.ItemDisplayParameters,
 		output: CreativeModeTab.Output
 	): Boolean = true

@@ -15,6 +15,7 @@ import net.minecraft.world.item.CreativeModeTab.Output
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.TooltipFlag
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
+import net.neoforged.neoforge.registries.DeferredHolder
 import org.bread_experts_group.breadmod.registry.item.IRegisterSpecialCreativeTab
 import org.bread_experts_group.breadmod.registry.menu.ModCreativeTabs
 import org.bread_experts_group.breadmod.util.itemTooltip
@@ -71,9 +72,13 @@ class BreadOrbItem : ItemPE(
 		// todo curious integration later
 	}
 
-	override val creativeModeTabs: List<Supplier<CreativeModeTab>> = listOf(ModCreativeTabs.MAIN_TAB)
+	override val creativeModeTabs: List<Supplier<CreativeModeTab>> = listOf(ModCreativeTabs.SPECIALS_TAB)
 
-	override fun displayInCreativeTab(parameters: ItemDisplayParameters, output: Output): Boolean {
+	override fun displayInCreativeTab(
+		supplier: DeferredHolder<CreativeModeTab, CreativeModeTab>,
+		parameters: ItemDisplayParameters,
+		output: Output
+	): Boolean {
 		output.accept(ItemStack(this).also { this.insertEmc(it, 45000, IEmcStorage.EmcAction.EXECUTE) })
 		return true
 	}

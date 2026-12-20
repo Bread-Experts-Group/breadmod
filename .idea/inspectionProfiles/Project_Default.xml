@@ -160,10 +160,10 @@
       <option name="ignoreCharConversions" value="false" />
       <option name="ignoreConstantConversions" value="false" />
     </inspection_tool>
-    <inspection_tool class="ImplicitThis" enabled="true" level="Do Not Push" enabled_by_default="true" editorAttributes="Do Not Push" />
+    <inspection_tool class="ImplicitThis" enabled="false" level="Do Not Push" enabled_by_default="false" editorAttributes="Do Not Push" />
     <inspection_tool class="IncompleteDestructuring" enabled="true" level="WARNING" enabled_by_default="true" />
     <inspection_tool class="InconsistentLineSeparators" enabled="true" level="WARNING" enabled_by_default="true" />
-    <inspection_tool class="IncorrectFormatting" enabled="true" level="WEAK WARNING" enabled_by_default="true">
+    <inspection_tool class="IncorrectFormatting" enabled="false" level="WEAK WARNING" enabled_by_default="false">
       <option name="kotlinOnly" value="true" />
     </inspection_tool>
     <inspection_tool class="InnerClassOnInterface" enabled="true" level="WARNING" enabled_by_default="true">
@@ -318,7 +318,7 @@
     <inspection_tool class="ReplaceIsEmptyWithIfEmpty" enabled="true" level="ERROR" enabled_by_default="true" editorAttributes="ERRORS_ATTRIBUTES" />
     <inspection_tool class="ReplaceManualRangeWithIndicesCalls" enabled="true" level="ERROR" enabled_by_default="true" editorAttributes="ERRORS_ATTRIBUTES" />
     <inspection_tool class="ReplaceNegatedIsEmptyWithIsNotEmpty" enabled="true" level="ERROR" enabled_by_default="true" editorAttributes="ERRORS_ATTRIBUTES" />
-    <inspection_tool class="ReplaceNotNullAssertionWithElvisReturn" enabled="true" level="Do Not Push" enabled_by_default="true" editorAttributes="Do Not Push" />
+    <inspection_tool class="ReplaceNotNullAssertionWithElvisReturn" enabled="false" level="Do Not Push" enabled_by_default="false" editorAttributes="Do Not Push" />
     <inspection_tool class="ReplacePrintlnWithLogging" enabled="true" level="Do Not Push" enabled_by_default="true" editorAttributes="Do Not Push" />
     <inspection_tool class="ReplacePutWithAssignment" enabled="true" level="ERROR" enabled_by_default="true" editorAttributes="ERRORS_ATTRIBUTES" />
     <inspection_tool class="ReplaceRangeToWithRangeUntil" enabled="true" level="ERROR" enabled_by_default="true" editorAttributes="ERRORS_ATTRIBUTES" />

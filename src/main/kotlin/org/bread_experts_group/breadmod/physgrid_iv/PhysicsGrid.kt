@@ -23,8 +23,6 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.lighting.LevelLightEngine
 import net.minecraft.world.level.material.FluidState
 import net.minecraft.world.level.material.Fluids
-import net.minecraft.world.phys.AABB
-import net.minecraft.world.phys.Vec3
 import net.minecraft.world.phys.shapes.BooleanOp
 import net.minecraft.world.phys.shapes.Shapes
 import net.minecraft.world.phys.shapes.VoxelShape
@@ -75,10 +73,10 @@ class PhysicsGrid(
 	}
 
 	val mass: Double = 5.0
-	val gravity = Vector3d(0.0, -(9.8 / 20), 0.0)
+	val gravity: Vector3d = Vector3d(0.0, -(9.8 / 20), 0.0)
 	val angularVelocity: Vector3d = Vector3d()
 	val linearVelocity: Vector3d = Vector3d()
-	val coeffRes = 0.8
+	val coeffRes: Double = 0.8
 
 	// TODO: Grid mass, gravitational sources, SMOOTHNESS, world collisions, entity collisions
 	fun tick() {
