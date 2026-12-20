@@ -18,9 +18,11 @@ import net.minecraft.core.RegistrySetBuilder
 import net.minecraft.core.registries.Registries
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.ResourceLocation
+import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Inventory
+import net.minecraft.world.entity.player.Player
 import net.minecraft.world.inventory.AbstractContainerMenu
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.phys.BlockHitResult
@@ -135,6 +137,7 @@ import org.bread_experts_group.breadmod.network.serverbound.PlaceItemInWorldPack
 import org.bread_experts_group.breadmod.network.serverbound.ToolGunDataSyncPacket
 import org.bread_experts_group.breadmod.network.serverbound.ToolGunModeChangePacket
 import org.bread_experts_group.breadmod.physgrid_iv.PhysGridManager
+import org.bread_experts_group.breadmod.physgrid_iv.PhysicsGrid
 import org.bread_experts_group.breadmod.registry.KeyMappings.lidarBurstScan
 import org.bread_experts_group.breadmod.registry.KeyMappings.lidarMap
 import org.bread_experts_group.breadmod.registry.KeyMappings.openModeGui
@@ -187,6 +190,7 @@ import org.bread_experts_group.breadmod.util.getStackInPlayerHand
 import org.bread_experts_group.breadmod.util.hitbox
 import org.bread_experts_group.breadmod.util.rayCast
 import org.bread_experts_group.breadmod.util.reflect.LibraryScanner.Companion.getScanner
+import org.bread_experts_group.breadmod.util.toVec3
 import org.joml.Quaternionf
 import org.joml.Vector3f
 import kotlin.reflect.full.primaryConstructor
@@ -229,9 +233,9 @@ object Registry {
 				}
 
 				NeoForge.EVENT_BUS.addListener { event: ClientTickEvent.Post ->
-					val player = localClient.player ?: return@addListener
-					val inv = Quaternionf().conjugate()
-					val c = inv.transform(Vector3f(player.x.toFloat(), player.y.toFloat(), player.z.toFloat()).sub(0f, -5f, 0f))
+					PhysGridManager.grids.forEach { grid ->
+						grid.tick()
+					}
 				}
 
 				NeoForge.EVENT_BUS.addListener { event: RenderLevelStageEvent ->

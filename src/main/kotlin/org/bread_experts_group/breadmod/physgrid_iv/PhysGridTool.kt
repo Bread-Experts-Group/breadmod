@@ -12,14 +12,10 @@ import net.minecraft.world.level.block.Blocks
 class PhysGridTool : Item(Item.Properties().stacksTo(1)) {
 	override fun use(level: Level, player: Player, usedHand: InteractionHand): InteractionResultHolder<ItemStack> {
 		if (!level.isClientSide) return super.use(level, player, usedHand)
-		val grid = PhysGridManager.grids.getOrNull(0).let {
-			if (it == null) {
-				val newGrid = PhysicsGrid(level)
-				PhysGridManager.grids.add(0, newGrid)
-				newGrid
-			} else it
-		}
+		val grid = PhysicsGrid(level)
 		grid.setBlock(BlockPos.ZERO, Blocks.DIRT.defaultBlockState(), 0)
+		PhysGridManager.grids.add(grid)
+
 		return super.use(level, player, usedHand)
 	}
 }

@@ -4,6 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem
 import com.mojang.blaze3d.vertex.VertexBuffer
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent
 import org.joml.Matrix4f
+import org.joml.Quaternionf
 import org.joml.Vector3f
 
 object PhysGridManager {
@@ -12,16 +13,17 @@ object PhysGridManager {
 	fun render(event: RenderLevelStageEvent) {
 		if (event.stage != RenderLevelStageEvent.Stage.AFTER_SOLID_BLOCKS) return // TODO: filter this check by render types
 		this.grids.forEach { grid ->
-			val position = grid.pose.last().pose().getTranslation(Vector3f())
 			grid.renderingBuffers.forEach { (renderType, buffer) ->
 				renderType.setupRenderState()
 				val viewMatrix = Matrix4f(event.modelViewMatrix)
 				event.camera.position.apply {
 					viewMatrix.translate(
-						(position.x - x).toFloat(),
-						(position.y - y).toFloat(),
-						(position.z - z).toFloat()
-					)
+						Vector3f(
+							(grid.position.x - x).toFloat(),
+							(grid.position.y - y).toFloat(),
+							(grid.position.z - z).toFloat()
+						)
+					).rotate(Quaternionf(grid.rotation))
 				}
 				buffer.bind()
 				buffer.drawWithShader(viewMatrix, event.projectionMatrix, RenderSystem.getShader())

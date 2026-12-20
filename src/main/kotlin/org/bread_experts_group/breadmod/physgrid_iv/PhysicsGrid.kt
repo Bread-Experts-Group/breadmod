@@ -23,30 +23,44 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.lighting.LevelLightEngine
 import net.minecraft.world.level.material.FluidState
 import net.minecraft.world.level.material.Fluids
-import net.neoforged.neoforge.client.model.data.ModelData
+import net.minecraft.world.phys.AABB
+import net.minecraft.world.phys.Vec3
+import net.minecraft.world.phys.shapes.BooleanOp
+import net.minecraft.world.phys.shapes.Shapes
+import net.minecraft.world.phys.shapes.VoxelShape
 import org.bread_experts_group.breadmod.client.render.localClient
 import org.bread_experts_group.breadmod.util.Color
+import org.joml.Quaterniond
+import org.joml.Vector3d
 
 class PhysicsGrid(
 	val parentLevel: Level
 ) : BlockAndTintGetter, LevelWriter {
 	private val blocks = mutableMapOf<BlockPos, BlockState>() // TODO: use more efficient structure
-	val pose = PoseStack()
+	var shape: VoxelShape = Shapes.empty()
 	var renderingBuffers: Map<RenderType, VertexBuffer> = mapOf()
+	val position: Vector3d = Vector3d()
+	val rotation: Quaterniond = Quaterniond().rotateLocalX(Math.toRadians(45.0))
 
 	private fun updateRenderingBuffer() {
+		this.shape = Shapes.empty()
 		this.renderingBuffers.forEach { (_, buf) -> buf.close() }
 		this.renderingBuffers = buildMap<RenderType, BufferBuilder> {
 			val random = RandomSource.create(42)
+			val poseStack = PoseStack()
 			this@PhysicsGrid.blocks.forEach { (pos, state) ->
-				val modelData = ModelData.EMPTY // TODO: grid model data ???
+				val modelData = this@PhysicsGrid.getModelData(pos)
+				this@PhysicsGrid.shape = Shapes.join(
+					this@PhysicsGrid.shape, state.getCollisionShape(this@PhysicsGrid, pos),
+					BooleanOp.OR
+				)
 				val types = localClient.blockRenderer.getBlockModel(state).getRenderTypes(state, random, modelData)
 				types.forEach { type ->
 					val builder = this.getOrPut(type) {
 						Tesselator.getInstance().begin(Mode.QUADS, DefaultVertexFormat.BLOCK)
 					}
 					Minecraft.getInstance().blockRenderer.renderBatched(
-						state, pos, this@PhysicsGrid.parentLevel, this@PhysicsGrid.pose, builder,
+						state, pos, this@PhysicsGrid.parentLevel, poseStack, builder,
 						true, random, modelData, type
 					)
 				}
@@ -57,6 +71,27 @@ class PhysicsGrid(
 			buffer.upload(builder.buildOrThrow())
 			VertexBuffer.unbind()
 			buffer
+		}
+	}
+
+	val mass: Double = 5.0
+	val gravity = Vector3d(0.0, -(9.8 / 20), 0.0)
+	val angularVelocity: Vector3d = Vector3d()
+	val linearVelocity: Vector3d = Vector3d()
+	val coeffRes = 0.8
+
+	// TODO: Grid mass, gravitational sources, SMOOTHNESS, world collisions, entity collisions
+	fun tick() {
+		linearVelocity.add(gravity)
+		position.add(linearVelocity)
+		if (position.y < -20) {
+			position.y = -20.0
+			//
+			val normal = Vector3d(0.0, 1.0, 0.0)
+			val relativeVelocity = (Vector3d(linearVelocity).sub(Vector3d())).mul(normal)
+			val impulse = (relativeVelocity.mul(1.0 + coeffRes) / ((1 / Double.POSITIVE_INFINITY) + (1 / mass)))
+				.negate()
+			linearVelocity.add(impulse.mul(normal).div(mass))
 		}
 	}
 
