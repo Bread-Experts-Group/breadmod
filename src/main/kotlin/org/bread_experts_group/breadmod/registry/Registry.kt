@@ -57,6 +57,7 @@ import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent
 import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract
 import net.neoforged.neoforge.event.server.ServerStoppingEvent
+import net.neoforged.neoforge.event.tick.PlayerTickEvent
 import net.neoforged.neoforge.event.tick.ServerTickEvent
 import net.neoforged.neoforge.network.PacketDistributor
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
@@ -133,6 +134,7 @@ import org.bread_experts_group.breadmod.network.serverbound.HitboxPacket
 import org.bread_experts_group.breadmod.network.serverbound.PlaceItemInWorldPacket
 import org.bread_experts_group.breadmod.network.serverbound.ToolGunDataSyncPacket
 import org.bread_experts_group.breadmod.network.serverbound.ToolGunModeChangePacket
+import org.bread_experts_group.breadmod.physgrid_iv.PhysGridManager
 import org.bread_experts_group.breadmod.registry.KeyMappings.lidarBurstScan
 import org.bread_experts_group.breadmod.registry.KeyMappings.lidarMap
 import org.bread_experts_group.breadmod.registry.KeyMappings.openModeGui
@@ -185,6 +187,8 @@ import org.bread_experts_group.breadmod.util.getStackInPlayerHand
 import org.bread_experts_group.breadmod.util.hitbox
 import org.bread_experts_group.breadmod.util.rayCast
 import org.bread_experts_group.breadmod.util.reflect.LibraryScanner.Companion.getScanner
+import org.joml.Quaternionf
+import org.joml.Vector3f
 import kotlin.reflect.full.primaryConstructor
 
 @Suppress("KDocMissingDocumentation")
@@ -224,12 +228,19 @@ object Registry {
 					ScreenBleedOverlay.renderBleed(event.guiGraphics)
 				}
 
+				NeoForge.EVENT_BUS.addListener { event: ClientTickEvent.Post ->
+					val player = localClient.player ?: return@addListener
+					val inv = Quaternionf().conjugate()
+					val c = inv.transform(Vector3f(player.x.toFloat(), player.y.toFloat(), player.z.toFloat()).sub(0f, -5f, 0f))
+				}
+
 				NeoForge.EVENT_BUS.addListener { event: RenderLevelStageEvent ->
 					val player = localClient.player ?: return@addListener
 					val bufferSource = localClient.renderBuffers().bufferSource()
 					val stack = getStackInPlayerHand(player)
 					WarRenderer.render(event)
 					RenderBuffer.handle(event)
+					PhysGridManager.render(event)
 					LidarHandler.renderSections(event, bufferSource)
 					if (stack.item is ToolGunItem) {
 						val data = ToolGunData.get(stack)

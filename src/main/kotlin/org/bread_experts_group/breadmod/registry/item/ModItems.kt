@@ -40,6 +40,7 @@ import org.bread_experts_group.breadmod.datagen.tag.DataGenerateTagItem
 import org.bread_experts_group.breadmod.experimental.camera_viewer.item.CameraBinderItem
 import org.bread_experts_group.breadmod.experimental.lidar.LidarGunItem
 import org.bread_experts_group.breadmod.experimental.lidar.LidarHelmetItem
+import org.bread_experts_group.breadmod.physgrid_iv.PhysGridTool
 import org.bread_experts_group.breadmod.registry.RegistryProvider
 import org.bread_experts_group.breadmod.registry.entity.actual.Forklift
 import org.bread_experts_group.breadmod.registry.item.actual.BreadAmuletItem
@@ -86,6 +87,10 @@ object ModItems : RegistryProvider(BreadMod.ID, Registries.ITEM) {
 	fun registerItem(id: String, properties: Item.Properties = Item.Properties()): DeferredItem<Item> {
 		return this.registerItem(id) { Item(properties) }
 	}
+
+	@DataGenerateModelSingleItem
+	@DataGenerateLanguage
+	val PHYS_GRID_TOOL: DeferredItem<Item> = this.registerItem("phys_grid_tool", ::PhysGridTool)
 
 	@DataGenerateTagItem("c:flour/wheat")
 	@DataGenerateModelSingleItem
