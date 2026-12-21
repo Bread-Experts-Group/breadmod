@@ -58,6 +58,8 @@ object ModRenderType {
 	lateinit var SUN_INSTANCE: ShaderInstance
 	lateinit var TRANSLUCENT_TEX_INSTANCE: ShaderInstance
 	lateinit var POSITION_TEX_COLOR_NO_CUTOUT_INSTANCE: ShaderInstance
+	lateinit var PHYSGRID_INSTANCE: ShaderInstance
+
 	val RAINBOW: RenderType = RenderType.create(
 		"rainbow",
 		ModVertexFormats.RAINBOW_VERTEX_FORMAT,

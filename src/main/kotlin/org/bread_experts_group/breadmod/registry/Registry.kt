@@ -114,7 +114,6 @@ import org.bread_experts_group.breadmod.datagen.model.block.ModBlockStateProvide
 import org.bread_experts_group.breadmod.datagen.model.item.ModItemModelProvider
 import org.bread_experts_group.breadmod.datagen.sound.ModSoundDefinitionsProvider
 import org.bread_experts_group.breadmod.datagen.tag.ModTagProvider
-import org.bread_experts_group.breadmod.event.InventoryChangeEvent
 import org.bread_experts_group.breadmod.experimental.camera_viewer.CameraTexture
 import org.bread_experts_group.breadmod.experimental.lidar.handler.LidarHandler
 import org.bread_experts_group.breadmod.network.clientbound.BeamPacket
@@ -225,7 +224,7 @@ object Registry {
 					ScreenBleedOverlay.renderBleed(event.guiGraphics)
 				}
 
-				NeoForge.EVENT_BUS.addListener { event: ClientTickEvent.Post ->
+				NeoForge.EVENT_BUS.addListener { _: ClientTickEvent.Post ->
 					PhysGridManager.grids.forEach { grid ->
 						grid.tick()
 					}
@@ -371,9 +370,9 @@ object Registry {
 						it.onEquipmentChange(fromStack, toStack, entity, entity.level(), event.slot)
 					}
 				}
-				NeoForge.EVENT_BUS.addListener { event: InventoryChangeEvent ->
+//				NeoForge.EVENT_BUS.addListener { _: InventoryChangeEvent ->
 //					LogManager.getLogger().info(event.stack.item)
-				}
+//				}
 				// Mod Bus
 				modBus.addListener { event: FMLClientSetupEvent ->
 					event.enqueueWork {
@@ -460,6 +459,13 @@ object Registry {
 							DefaultVertexFormat.POSITION_TEX_COLOR
 						)
 					) { ModRenderType.POSITION_TEX_COLOR_NO_CUTOUT_INSTANCE = it }
+					event.registerShader(
+						ShaderInstance(
+							event.resourceProvider,
+							modLocation("physgrid"),
+							DefaultVertexFormat.BLOCK
+						)
+					) { ModRenderType.PHYSGRID_INSTANCE = it }
 					ModPostChains.init(event.resourceProvider)
 				}
 
@@ -623,7 +629,7 @@ object Registry {
 		}
 		// Common Event Registration
 		// Game Bus
-		NeoForge.EVENT_BUS.addListener { event: ServerTickEvent.Post ->
+		NeoForge.EVENT_BUS.addListener { _: ServerTickEvent.Post ->
 			warTimerMap.forEach { (player, data) ->
 				if (!player.level().tickRateManager().runsNormally()) return@forEach
 				data.tick(player)
