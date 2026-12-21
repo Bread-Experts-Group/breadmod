@@ -16,3 +16,13 @@ fun BlockState.density(): Int = when {
 	this.isEmpty -> 0
 	else -> 1000
 }
+
+/**
+ * @return The coefficient of restitution of this [BlockState] (0 is perfectly inelastic, 1 is perfectly elastic)
+ */
+fun BlockState.restitution(): Double = when {
+	this.`is`(Blocks.SLIME_BLOCK) -> 1.0
+	this.`is`(Blocks.DIRT) -> 0.25
+	this.isEmpty -> 1.0
+	else -> 0.35
+}

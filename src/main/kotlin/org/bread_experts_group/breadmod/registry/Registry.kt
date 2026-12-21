@@ -57,6 +57,7 @@ import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent
 import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract
 import net.neoforged.neoforge.event.server.ServerStoppingEvent
+import net.neoforged.neoforge.event.tick.EntityTickEvent
 import net.neoforged.neoforge.event.tick.ServerTickEvent
 import net.neoforged.neoforge.network.PacketDistributor
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
@@ -133,6 +134,7 @@ import org.bread_experts_group.breadmod.network.serverbound.PlaceItemInWorldPack
 import org.bread_experts_group.breadmod.network.serverbound.ToolGunDataSyncPacket
 import org.bread_experts_group.breadmod.network.serverbound.ToolGunModeChangePacket
 import org.bread_experts_group.breadmod.physgrid_iv.PhysGridManager
+import org.bread_experts_group.breadmod.physgrid_iv.PhysicsGrid
 import org.bread_experts_group.breadmod.registry.KeyMappings.lidarBurstScan
 import org.bread_experts_group.breadmod.registry.KeyMappings.lidarMap
 import org.bread_experts_group.breadmod.registry.KeyMappings.openModeGui
@@ -225,9 +227,10 @@ object Registry {
 				}
 
 				NeoForge.EVENT_BUS.addListener { _: ClientTickEvent.Post ->
-					PhysGridManager.grids.forEach { grid ->
-						grid.tick()
-					}
+					PhysicsGrid.tickAll(PhysGridManager.grids)
+				}
+				NeoForge.EVENT_BUS.addListener { event: EntityTickEvent.Post ->
+					PhysGridManager.grids.forEach { it.collideEntity(event.entity) }
 				}
 
 				NeoForge.EVENT_BUS.addListener { event: RenderLevelStageEvent ->

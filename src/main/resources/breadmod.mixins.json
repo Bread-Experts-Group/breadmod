@@ -15,7 +15,8 @@
     "common.MixinLightningBolt",
     "common.MixinLivingEntity",
     "common.MixinServerPlayer",
-    "common.MixinSynchedEntityData"
+    "common.MixinSynchedEntityData",
+    "common.MixinEntityGetter"
   ],
   "client": [
     "client.IAccessorDirectoryLister",

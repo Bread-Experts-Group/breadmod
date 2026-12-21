@@ -26,6 +26,11 @@ data class OrientedBoundingBox(
 		)
 	}
 
+	data class IntersectionData(
+		val normal: Vector3dc,
+		val depth: Double
+	)
+
 	fun radius(axis: Vector3dc): Double {
 		var sum = 0.0
 		sum += this.halfExtents.x() * abs(this.xAxis.dot(axis))
@@ -39,5 +44,35 @@ data class OrientedBoundingBox(
 		return abs(d.dot(xAxis)) <= halfExtents.x() + slop &&
 				abs(d.dot(yAxis)) <= halfExtents.y() + slop &&
 				abs(d.dot(zAxis)) <= halfExtents.z() + slop
+	}
+
+	fun intersects(other: OrientedBoundingBox): IntersectionData? {
+		val axes = mutableListOf(
+			this.xAxis, this.yAxis, this.zAxis,
+			other.xAxis, other.yAxis, other.zAxis
+		)
+		for (i in 0 .. 2) {
+			val thisAxis = axes[i]
+			for (j in 3 .. 5) {
+				val crossed = thisAxis.cross(axes[j], Vector3d())
+				if (crossed.lengthSquared() > 1e-12) axes.add(crossed.normalize())
+			}
+		}
+		val facing = other.center.sub(this.center, Vector3d())
+		var shallowDepth = Double.POSITIVE_INFINITY
+		var shallowAxis: Vector3dc = Vector3d()
+		for (axis in axes) {
+			val distance = abs(facing.dot(axis))
+			val depth = (this.radius(axis) + other.radius(axis)) - distance
+			if (depth <= 0.0) return null
+			if (depth < shallowDepth) {
+				shallowDepth = depth
+				shallowAxis = axis
+			}
+		}
+
+		val normal = Vector3d(shallowAxis)
+		if (facing.dot(normal) > 0.0) normal.negate()
+		return IntersectionData(normal, shallowDepth)
 	}
 }
